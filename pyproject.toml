@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ossie-model"
+version = "0.1.0"
+description = "OSSIE ontology, SHACL, and instance model for clinical study metrics"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Mapping to Graph" }
+]
+license = { text = "MIT" }
+dependencies = [
+  "PyYAML>=6.0",
+  "rdflib>=7.0",
+  "duckdb>=1.0.0",
+  "Flask>=2.0.0",
+  "flask-cors>=4.0.0",
+  "pyshacl>=0.40.0",
+  "pandas>=3.0.5"
+]
+
+[project.urls]
+Homepage = "https://example.org/ossie-model"
+Repository = "https://example.org/ossie-model"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["ossie_model*"]

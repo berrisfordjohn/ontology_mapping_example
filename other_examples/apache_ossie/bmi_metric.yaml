@@ -1,0 +1,58 @@
+version: "0.2.0"
+dataset:
+  name: person_health_metrics
+  description: "Person physical measurements and derived Body Mass Index (BMI)"
+  source:
+    type: duckdb
+    table: persons
+
+  fields:
+    - name: person_id
+      type: string
+      primary_key: true
+
+    - name: study_id
+      type: string
+      relationship:
+        dataset: studies
+        field: study_id
+
+    - name: height_value
+      type: decimal
+      description: "Height measurement"
+
+    - name: height_unit
+      type: string
+      description: "Unit for height (e.g., cm or m)"
+
+    - name: weight_value
+      type: decimal
+      description: "Weight measurement"
+
+    - name: weight_unit
+      type: string
+      description: "Unit for weight (e.g., kg or lbs)"
+
+    # Calculated field for normalized height in meters
+    - name: height_m
+      type: decimal
+      expression: >
+        CASE 
+          WHEN height_unit = 'cm' THEN height_value / 100.0 
+          ELSE height_value 
+        END
+
+    # Calculated field for normalized weight in kg
+    - name: weight_kg
+      type: decimal
+      expression: >
+        CASE 
+          WHEN weight_unit = 'lbs' THEN weight_value * 0.45359237 
+          ELSE weight_value 
+        END
+
+  metrics:
+    - name: bmi
+      description: "Calculated Body Mass Index (BMI)"
+      type: calculated
+      expression: "weight_kg / (height_m * height_m)"

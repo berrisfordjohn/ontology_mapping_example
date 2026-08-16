@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OSSIE Concept Map</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">OSSIE + OWL + SHACL + R2RML + DuckDB</p>
+          <h1>Study Metric Concept Map</h1>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel graph-panel">
+          <div class="panel-header">
+            <h2>Concept relationship graph</h2>
+          </div>
+          <svg id="graph" viewBox="0 0 960 540" aria-label="OSSIE concept graph"></svg>
+        </section>
+
+        <aside class="panel details-panel">
+          <div class="panel-header">
+            <h2>Selected concept</h2>
+          </div>
+          <div id="details" class="details"></div>
+        </aside>
+      </main>
+
+      <section class="lower-grid">
+        <div id="instances-panel" class="panel source-panel">
+          <div class="panel-header">
+            <h2>Instance Data</h2>
+          </div>
+          <div id="instances-display" class="source-box"></div>
+        </div>
+      </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

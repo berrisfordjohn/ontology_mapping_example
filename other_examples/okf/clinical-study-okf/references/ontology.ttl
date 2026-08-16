@@ -1,0 +1,110 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix def: <http://example.org/def#> .
+
+<http://example.org/def> a owl:Ontology ;
+    rdfs:label "def Study Metric Ontology" ;
+    rdfs:comment "Core definitions for clinical studies, sites, cohorts, and study metrics." ;
+    owl:versionInfo "1.2" .
+
+def:Study a owl:Class ;
+    rdfs:label "Study" ;
+    rdfs:comment "A clinical or research study that defines an analytical context." .
+
+def:Site a owl:Class ;
+    rdfs:label "Site" ;
+    rdfs:comment "A site or center participating in a study." .
+
+def:Cohort a owl:Class ;
+    rdfs:label "Cohort" ;
+    rdfs:comment "A defined subgroup of participants within a study." .
+
+def:Metric a owl:Class ;
+    rdfs:label "Metric" ;
+    rdfs:comment "A measurement, count, or statistic reported about a study." .
+
+def:StudyMetric a owl:Class ;
+    rdfs:subClassOf def:Metric ;
+    rdfs:label "Study Metric" ;
+    rdfs:comment "A metric that is attached to a study and has a value." .
+
+def:PatientCountMetric a owl:Class ;
+    rdfs:subClassOf def:StudyMetric ;
+    rdfs:label "Patient Count Metric" ;
+    rdfs:comment "A metric representing the number of patients in a study, site, or cohort." .
+
+def:hasStudy a owl:ObjectProperty ;
+    rdfs:domain def:StudyMetric ;
+    rdfs:range def:Study ;
+    rdfs:label "has study" ;
+    rdfs:comment "Links a metric to the study in which it is reported." .
+
+def:hasSite a owl:ObjectProperty ;
+    rdfs:domain def:StudyMetric ;
+    rdfs:range def:Site ;
+    rdfs:label "has site" ;
+    rdfs:comment "Links a metric to a specific study site when relevant." .
+
+def:hasCohort a owl:ObjectProperty ;
+    rdfs:domain def:StudyMetric ;
+    rdfs:range def:Cohort ;
+    rdfs:label "has cohort" ;
+    rdfs:comment "Links a metric to a study cohort when relevant." .
+
+def:metricValue a owl:DatatypeProperty ;
+    rdfs:domain def:StudyMetric ;
+    rdfs:range xsd:integer ;
+    rdfs:label "metric value" ;
+    rdfs:comment "The numeric value represented by the metric." .
+
+def:unit a owl:DatatypeProperty ;
+    rdfs:domain def:StudyMetric ;
+    rdfs:range xsd:string ;
+    rdfs:label "unit" ;
+    rdfs:comment "The unit associated with the metric value." .
+
+def:description a owl:DatatypeProperty ;
+    rdfs:domain def:StudyMetric ;
+    rdfs:range xsd:string ;
+    rdfs:label "description" ;
+    rdfs:comment "A descriptive explanation of the metric." .
+
+def:definedInFile a owl:DatatypeProperty ;
+    rdfs:domain def:StudyMetric ;
+    rdfs:range xsd:string ;
+    rdfs:label "defined in file" ;
+    rdfs:comment "The source file or document in which the metric instance is recorded." .
+
+def:studyId a owl:DatatypeProperty ;
+    rdfs:domain def:Study ;
+    rdfs:range xsd:string ;
+    rdfs:label "study identifier" .
+
+def:studyName a owl:DatatypeProperty ;
+    rdfs:domain def:Study ;
+    rdfs:range xsd:string ;
+    rdfs:label "study name" .
+
+def:phase a owl:DatatypeProperty ;
+    rdfs:domain def:Study ;
+    rdfs:range xsd:string ;
+    rdfs:label "phase" ;
+    rdfs:comment "The clinical trial phase of the study (e.g. Phase I, II, III)." .
+
+def:metricId a owl:DatatypeProperty ;
+    rdfs:domain def:StudyMetric ;
+    rdfs:range xsd:string ;
+    rdfs:label "metric identifier" ;
+    rdfs:comment "The unique identifier for a metric instance." .
+
+def:siteName a owl:DatatypeProperty ;
+    rdfs:domain def:Site ;
+    rdfs:range xsd:string ;
+    rdfs:label "site name" .
+
+def:cohortName a owl:DatatypeProperty ;
+    rdfs:domain def:Cohort ;
+    rdfs:range xsd:string ;
+    rdfs:label "cohort name" .

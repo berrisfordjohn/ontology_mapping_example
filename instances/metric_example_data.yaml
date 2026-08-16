@@ -1,0 +1,112 @@
+def:
+  studies:
+    - id: "STUDY-001"
+      name: "Cardiac Monitoring Trial"
+      phase: "II"
+      sites:
+        - name: "Northwest Clinical Center"
+        - name: "South Research Center"
+        - name: "East Clinical Network"
+      cohorts:
+        - name: "Adults 18-75"
+        - name: "Pediatric Cohort"
+
+    - id: "STUDY-002"
+      name: "Respiratory Outcomes Registry"
+      phase: "I"
+      sites:
+        - name: "Northwest Clinical Center"
+      cohorts:
+        - name: "Adults 18-75"
+        - name: "Pediatric Cohort"
+
+  metrics:
+    - id: "patient-count-001"
+      name: "Total enrollment"
+      study_id: "STUDY-001"
+      value: 128
+      unit: "patients"
+      description: "Total number of enrolled patients in the study."
+      site: "Northwest Clinical Center"
+      cohort: "all"
+
+    - id: "patient-count-002"
+      name: "Northwest site enrollment"
+      study_id: "STUDY-001"
+      value: 54
+      unit: "patients"
+      description: "Patients enrolled at the Northwest Clinical Center."
+      site: "Northwest Clinical Center"
+      cohort: "all"
+
+    - id: "patient-count-003"
+      name: "South site enrollment"
+      study_id: "STUDY-001"
+      value: 46
+      unit: "patients"
+      description: "Patients enrolled at the South Research Center."
+      site: "South Research Center"
+      cohort: "all"
+
+    - id: "patient-count-004"
+      name: "East site enrollment"
+      study_id: "STUDY-001"
+      value: 28
+      unit: "patients"
+      description: "Patients enrolled at the East Clinical Network."
+      site: "East Clinical Network"
+      cohort: "all"
+
+    - id: "patient-count-005"
+      name: "Adults 18-75 cohort"
+      study_id: "STUDY-001"
+      value: 92
+      unit: "patients"
+      description: "Patients in the adult cohort."
+      site: "all"
+      cohort: "Adults 18-75"
+
+    - id: "patient-count-006"
+      name: "Pediatric cohort enrollment"
+      study_id: "STUDY-001"
+      value: 36
+      unit: "patients"
+      description: "Patients in the pediatric cohort."
+      site: "all"
+      cohort: "Pediatric Cohort"
+
+    - id: "patient-count-007"
+      name: "Respiratory registry total"
+      study_id: "STUDY-002"
+      value: 90
+      unit: "patients"
+      description: "Total enrollment in the respiratory outcomes registry."
+      site: "Northwest Clinical Center"
+      cohort: "all"
+
+    - id: "patient-count-008"
+      name: "Respiratory registry adult subset"
+      study_id: "STUDY-002"
+      value: 61
+      unit: "patients"
+      description: "Adult patients in the respiratory registry."
+      site: "all"
+      cohort: "Adults 18-75"
+
+    - id: "patient-count-009"
+      name: "Respiratory registry pediatric subset"
+      study_id: "STUDY-002"
+      value: 29
+      unit: "patients"
+      description: "Pediatric patients in the respiratory registry."
+      site: "all"
+      cohort: "Pediatric Cohort"
+
+    - id: "patient-count-010"
+      name: "Screened participants"
+      study_id: "STUDY-002"
+      value: 120
+      unit: "patients"
+      description: "Participants screened for entry into the registry."
+      site: "Northwest Clinical Center"
+      cohort: "all"

@@ -1,0 +1,29 @@
+{
+  "name": "person-bmi-pipeline",
+  "title": "Person BMI Calculation Pipeline",
+  "resources": [
+    {
+      "name": "persons",
+      "profile": "tabular-data-resource",
+      "path": "persons.csv",
+      "schema": {
+        "fields": [
+          { "name": "person_id", "type": "string" },
+          { "name": "study_id", "type": "string" },
+          { "name": "height_value", "type": "number", "description": "Height measurement value" },
+          { "name": "height_unit", "type": "string", "description": "Unit of height (e.g. cm, m)" },
+          { "name": "weight_value", "type": "number", "description": "Weight measurement value" },
+          { "name": "weight_unit", "type": "string", "description": "Unit of weight (e.g. kg, lbs)" },
+          {
+            "name": "bmi",
+            "type": "number",
+            "description": "Calculated Body Mass Index",
+            "derivation": {
+              "formula": "weight_value / ((height_unit == 'cm' ? height_value / 100 : height_value) ^ 2)"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

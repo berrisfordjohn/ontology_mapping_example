@@ -1,0 +1,176 @@
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix def: <http://example.org/def#> .
+@prefix ex: <http://example.org/resource/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Mapping for Study table
+<#StudyMapping>
+  rr:logicalTable [
+    rr:tableName "studies"
+  ];
+  rr:subjectMap [
+    rr:template "http://example.org/resource/study/{study_id}";
+    rr:class def:Study
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:studyId;
+    rr:objectMap [ rr:column "study_id"; rr:datatype xsd:string ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:studyName;
+    rr:objectMap [ rr:column "study_name"; rr:datatype xsd:string ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:phase;
+    rr:objectMap [ rr:column "phase"; rr:datatype xsd:string ]
+  ] .
+
+# Mapping for Site table
+<#SiteMapping>
+  rr:logicalTable [
+    rr:tableName "sites"
+  ];
+  rr:subjectMap [
+    rr:template "http://example.org/resource/site/{study_id}/{site_name}";
+    rr:class def:Site
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:siteName;
+    rr:objectMap [ rr:column "site_name"; rr:datatype xsd:string ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:hasStudy;
+    rr:objectMap [
+      rr:parentTriplesMap <#StudyMapping>;
+      rr:joinCondition [
+        rr:child "study_id";
+        rr:parent "study_id"
+      ]
+    ]
+  ] .
+
+# Mapping for Cohort table
+<#CohortMapping>
+  rr:logicalTable [
+    rr:tableName "cohorts"
+  ];
+  rr:subjectMap [
+    rr:template "http://example.org/resource/cohort/{study_id}/{cohort_name}";
+    rr:class def:Cohort
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:cohortName;
+    rr:objectMap [ rr:column "cohort_name"; rr:datatype xsd:string ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:hasStudy;
+    rr:objectMap [
+      rr:parentTriplesMap <#StudyMapping>;
+      rr:joinCondition [
+        rr:child "study_id";
+        rr:parent "study_id"
+      ]
+    ]
+  ] .
+
+# Mapping for Person table
+<#PersonMapping>
+  rr:logicalTable [
+    rr:tableName "persons"
+  ];
+  rr:subjectMap [
+    rr:template "http://example.org/resource/person/{person_id}";
+    rr:class def:Person
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:heightValue;
+    rr:objectMap [ rr:column "height_value"; rr:datatype xsd:decimal ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:heightUnit;
+    rr:objectMap [ rr:column "height_unit"; rr:datatype xsd:string ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:weightValue;
+    rr:objectMap [ rr:column "weight_value"; rr:datatype xsd:decimal ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:weightUnit;
+    rr:objectMap [ rr:column "weight_unit"; rr:datatype xsd:string ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:hasStudy;
+    rr:objectMap [
+      rr:parentTriplesMap <#StudyMapping>;
+      rr:joinCondition [
+        rr:child "study_id";
+        rr:parent "study_id"
+      ]
+    ]
+  ] .
+
+# Mapping for PatientCountMetric table
+<#PatientCountMetricMapping>
+  rr:logicalTable [
+    rr:tableName "patient_count_metrics"
+  ];
+  rr:subjectMap [
+    rr:template "http://example.org/resource/metric/{metric_id}";
+    rr:class def:PatientCountMetric
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:metricId;
+    rr:objectMap [ rr:column "metric_id"; rr:datatype xsd:string ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:metricValue;
+    rr:objectMap [ rr:column "metric_value"; rr:datatype xsd:integer ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:unit;
+    rr:objectMap [ rr:column "unit"; rr:datatype xsd:string ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:description;
+    rr:objectMap [ rr:column "description"; rr:datatype xsd:string ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:definedInFile;
+    rr:objectMap [ rr:column "source_file"; rr:datatype xsd:string ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:hasStudy;
+    rr:objectMap [
+      rr:parentTriplesMap <#StudyMapping>;
+      rr:joinCondition [
+        rr:child "study_id";
+        rr:parent "study_id"
+      ]
+    ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:hasSite;
+    rr:objectMap [
+      rr:parentTriplesMap <#SiteMapping>;
+      rr:joinCondition [
+        rr:child "study_id";
+        rr:parent "study_id"
+      ], [
+        rr:child "site_name";
+        rr:parent "site_name"
+      ]
+    ]
+  ];
+  rr:predicateObjectMap [
+    rr:predicate def:hasCohort;
+    rr:objectMap [
+      rr:parentTriplesMap <#CohortMapping>;
+      rr:joinCondition [
+        rr:child "study_id";
+        rr:parent "study_id"
+      ], [
+        rr:child "cohort_name";
+        rr:parent "cohort_name"
+      ]
+    ]
+  ] .

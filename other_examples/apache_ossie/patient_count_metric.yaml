@@ -1,0 +1,119 @@
+# patient_count_metric.yaml
+# ---------------------------------------------------------------------------
+# YAML definition of PatientCountMetric, derived from:
+#   - ontology.ttl  (class/property definitions, OWL)
+#   - mapping.ttl   (DuckDB -> RDF mapping, R2RML)
+#   - shacl.ttl     (validation constraints, SHACL)
+#
+# Note: this is a custom clinical-study ontology (namespace http://example.org/def#).
+# It is not related to the Apache Ossie software-defined radio project.
+# ---------------------------------------------------------------------------
+
+metric:
+  name: PatientCountMetric
+  iri: http://example.org/def#PatientCountMetric
+  label: "Patient Count Metric"
+  description: "A metric representing the number of patients in a study, site, or cohort."
+
+  # Class hierarchy (from ontology.ttl)
+  subClassOf:
+    - def:StudyMetric
+    - def:Metric
+
+  # Source table this metric is materialized from (from mapping.ttl)
+  source:
+    table: patient_count_metrics
+    subjectTemplate: "http://example.org/resource/metric/{metric_id}"
+
+  # Properties (from ontology.ttl domain/range + mapping.ttl column bindings)
+  properties:
+    metricId:
+      predicate: def:metricId
+      column: metric_id
+      type: string
+      required: true          # implied by R2RML subject template (must be non-null/unique)
+
+    metricValue:
+      predicate: def:metricValue
+      column: metric_value
+      type: integer
+      required: true           # shacl.ttl: StudyMetricShape minCount 1, maxCount 1
+      constraints:
+        minInclusive: 0         # shacl.ttl: StudyMetricShape (inherited)
+        minExclusive: 0          # shacl.ttl: PatientCountMetricShape (overrides -> must be > 0)
+
+    unit:
+      predicate: def:unit
+      column: unit
+      type: string
+      required: true            # shacl.ttl: StudyMetricShape minCount 1, maxCount 1
+      constraints:
+        hasValue: "patients"     # shacl.ttl: PatientCountMetricShape
+
+    description:
+      predicate: def:description
+      column: description
+      type: string
+      required: false
+
+    definedInFile:
+      predicate: def:definedInFile
+      column: source_file
+      type: string
+      required: true            # shacl.ttl: StudyMetricShape minCount 1, maxCount 1
+
+  # Object relationships (from mapping.ttl parentTriplesMap joins)
+  relationships:
+    hasStudy:
+      predicate: def:hasStudy
+      target: def:Study
+      required: true              # shacl.ttl: StudyMetricShape minCount 1, maxCount 1
+      join:
+        parentTable: studies
+        on:
+          - { child: study_id, parent: study_id }
+
+    hasSite:
+      predicate: def:hasSite
+      target: def:Site
+      required: false             # not constrained in shacl.ttl -> optional
+      join:
+        parentTable: sites
+        on:
+          - { child: study_id, parent: study_id }
+          - { child: site_name, parent: site_name }
+
+    hasCohort:
+      predicate: def:hasCohort
+      target: def:Cohort
+      required: false             # not constrained in shacl.ttl -> optional
+      join:
+        parentTable: cohorts
+        on:
+          - { child: study_id, parent: study_id }
+          - { child: cohort_name, parent: cohort_name }
+
+  # Validation rules applicable to this class (from shacl.ttl)
+  # Applies both StudyMetricShape (inherited via subClassOf) and PatientCountMetricShape
+  validation:
+    - shape: StudyMetricShape
+      rules:
+        - { path: hasStudy, minCount: 1, maxCount: 1, class: Study }
+        - { path: metricValue, minCount: 1, maxCount: 1, datatype: integer, minInclusive: 0 }
+        - { path: unit, minCount: 1, maxCount: 1, datatype: string }
+        - { path: definedInFile, minCount: 1, maxCount: 1, datatype: string }
+    - shape: PatientCountMetricShape
+      rules:
+        - { path: unit, hasValue: "patients" }
+        - { path: metricValue, minExclusive: 0 }
+
+  # Example instance (illustrative, not from real data)
+  example:
+    metricId: "M001"
+    metricValue: 42
+    unit: "patients"
+    description: "Enrolled elderly patients"
+    definedInFile: "enrollment_q3.csv"
+    hasStudy: "study/S01"
+    hasSite: "site/S01/Boston"
+    hasCohort: "cohort/S01/Elderly"

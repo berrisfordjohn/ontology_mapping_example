@@ -1,0 +1,32 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix def: <http://example.org/def#> .
+
+def:PersonBMIRuleShape a sh:NodeShape ;
+    sh:targetClass def:Person ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        sh:construct """
+            PREFIX def: <http://example.org/def#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+            CONSTRUCT {
+                $this def:bmi ?bmi .
+            }
+            WHERE {
+                $this def:heightValue ?h ;
+                      def:heightUnit ?hUnit ;
+                      def:weightValue ?w ;
+                      def:weightUnit ?wUnit .
+
+                # Convert height to meters
+                BIND(IF(?hUnit = "cm", ?h / 100.0, ?h) AS ?hMeters)
+
+                # Convert weight to kilograms
+                BIND(IF(?wUnit = "lbs", ?w * 0.45359237, ?w) AS ?wKg)
+
+                # Calculate BMI: weight / (height^2)
+                BIND(xsd:decimal(?wKg / (?hMeters * ?hMeters)) AS ?bmi)
+            }
+        """
+    ] .

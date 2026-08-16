@@ -1,0 +1,85 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix def: <http://example.org/def#> .
+
+def:StudyShape a sh:NodeShape ;
+    sh:targetClass def:Study ;
+    sh:property [
+        sh:path def:studyId ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A study must have exactly one study identifier."
+    ] ;
+    sh:property [
+        sh:path def:studyName ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A study must have exactly one name."
+    ] .
+
+def:SiteShape a sh:NodeShape ;
+    sh:targetClass def:Site ;
+    sh:property [
+        sh:path def:siteName ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Each site must have exactly one site name."
+    ] .
+
+def:CohortShape a sh:NodeShape ;
+    sh:targetClass def:Cohort ;
+    sh:property [
+        sh:path def:cohortName ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Each cohort must have exactly one cohort name."
+    ] .
+
+def:StudyMetricShape a sh:NodeShape ;
+    sh:targetClass def:StudyMetric ;
+    sh:property [
+        sh:path def:hasStudy ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class def:Study ;
+        sh:message "Every study metric must be attached to exactly one study."
+    ] ;
+    sh:property [
+        sh:path def:metricValue ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:message "Metric values must be non-negative integers."
+    ] ;
+    sh:property [
+        sh:path def:unit ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A metric must define its unit."
+    ] ;
+    sh:property [
+        sh:path def:definedInFile ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Each metric must reference the file it is defined in."
+    ] .
+
+def:PatientCountMetricShape a sh:NodeShape ;
+    sh:targetClass def:PatientCountMetric ;
+    sh:property [
+        sh:path def:unit ;
+        sh:hasValue "patients" ;
+        sh:message "Patient count metrics must use the unit 'patients'."
+    ] ;
+    sh:property [
+        sh:path def:metricValue ;
+        sh:minExclusive 0 ;
+        sh:message "Patient count metrics must be greater than zero."
+    ] .

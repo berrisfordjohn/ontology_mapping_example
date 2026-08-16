@@ -1,0 +1,139 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix def: <http://example.org/def#> .
+
+# Study context
+def:study-001 a def:Study ;
+    def:studyId "STUDY-001" ;
+    def:studyName "Cardiac Monitoring Trial" .
+
+def:study-002 a def:Study ;
+    def:studyId "STUDY-002" ;
+    def:studyName "Respiratory Outcomes Registry" .
+
+# Sites
+def:site-northwest a def:Site ;
+    def:siteName "Northwest Clinical Center" .
+
+def:site-south a def:Site ;
+    def:siteName "South Research Center" .
+
+def:site-east a def:Site ;
+    def:siteName "East Clinical Network" .
+
+# Cohorts
+def:cohort-adult a def:Cohort ;
+    def:cohortName "Adults 18-75" .
+
+def:cohort-pediatric a def:Cohort ;
+    def:cohortName "Pediatric Cohort" .
+
+# Person Instances
+def:person-001 a def:Person ;
+    def:hasStudy def:study-001 ;
+    def:heightValue 175.5 ;
+    def:heightUnit "cm" ;
+    def:weightValue 70.2 ;
+    def:weightUnit "kg" .
+
+def:person-002 a def:Person ;
+    def:hasStudy def:study-001 ;
+    def:heightValue 162.0 ;
+    def:heightUnit "cm" ;
+    def:weightValue 58.4 ;
+    def:weightUnit "kg" .
+
+def:person-003 a def:Person ;
+    def:hasStudy def:study-002 ;
+    def:heightValue 180.0 ;
+    def:heightUnit "cm" ;
+    def:weightValue 85.0 ;
+    def:weightUnit "kg" .
+
+# Example patient-count instances
+def:patient-count-001 a def:PatientCountMetric ;
+    rdfs:label "Total enrollment" ;
+    def:hasStudy def:study-001 ;
+    def:metricValue 128 ;
+    def:unit "patients" ;
+    def:description "Total number of enrolled patients in the study." ;
+    def:definedInFile "instances/def_metric_example_data.yaml" .
+
+def:patient-count-002 a def:PatientCountMetric ;
+    rdfs:label "Northwest site enrollment" ;
+    def:hasStudy def:study-001 ;
+    def:hasSite def:site-northwest ;
+    def:metricValue 54 ;
+    def:unit "patients" ;
+    def:description "Patients enrolled at the Northwest Clinical Center." ;
+    def:definedInFile "instances/def_metric_example_data.yaml" .
+
+def:patient-count-003 a def:PatientCountMetric ;
+    rdfs:label "South site enrollment" ;
+    def:hasStudy def:study-001 ;
+    def:hasSite def:site-south ;
+    def:metricValue 46 ;
+    def:unit "patients" ;
+    def:description "Patients enrolled at the South Research Center." ;
+    def:definedInFile "instances/def_metric_example_data.yaml" .
+
+def:patient-count-004 a def:PatientCountMetric ;
+    rdfs:label "East site enrollment" ;
+    def:hasStudy def:study-001 ;
+    def:hasSite def:site-east ;
+    def:metricValue 28 ;
+    def:unit "patients" ;
+    def:description "Patients enrolled at the East Clinical Network." ;
+    def:definedInFile "instances/def_metric_example_data.yaml" .
+
+def:patient-count-005 a def:PatientCountMetric ;
+    rdfs:label "Adults 18-75 cohort" ;
+    def:hasStudy def:study-001 ;
+    def:hasCohort def:cohort-adult ;
+    def:metricValue 92 ;
+    def:unit "patients" ;
+    def:description "Patients in the adult cohort." ;
+    def:definedInFile "instances/def_metric_example_data.yaml" .
+
+def:patient-count-006 a def:PatientCountMetric ;
+    rdfs:label "Pediatric cohort enrollment" ;
+    def:hasStudy def:study-001 ;
+    def:hasCohort def:cohort-pediatric ;
+    def:metricValue 36 ;
+    def:unit "patients" ;
+    def:description "Patients in the pediatric cohort." ;
+    def:definedInFile "instances/def_metric_example_data.yaml" .
+
+def:patient-count-007 a def:PatientCountMetric ;
+    rdfs:label "Respiratory registry total" ;
+    def:hasStudy def:study-002 ;
+    def:metricValue 90 ;
+    def:unit "patients" ;
+    def:description "Total enrollment in the respiratory outcomes registry." ;
+    def:definedInFile "instances/def_metric_example_data.yaml" .
+
+def:patient-count-008 a def:PatientCountMetric ;
+    rdfs:label "Respiratory registry adult subset" ;
+    def:hasStudy def:study-002 ;
+    def:hasCohort def:cohort-adult ;
+    def:metricValue 61 ;
+    def:unit "patients" ;
+    def:description "Adult patients in the respiratory registry." ;
+    def:definedInFile "instances/def_metric_example_data.yaml" .
+
+def:patient-count-009 a def:PatientCountMetric ;
+    rdfs:label "Respiratory registry pediatric subset" ;
+    def:hasStudy def:study-002 ;
+    def:hasCohort def:cohort-pediatric ;
+    def:metricValue 29 ;
+    def:unit "patients" ;
+    def:description "Pediatric patients in the respiratory registry." ;
+    def:definedInFile "instances/def_metric_example_data.yaml" .
+
+def:patient-count-010 a def:PatientCountMetric ;
+    rdfs:label "Screened participants" ;
+    def:hasStudy def:study-002 ;
+    def:metricValue 120 ;
+    def:unit "patients" ;
+    def:description "Participants screened for entry into the registry." ;
+    def:definedInFile "instances/def_metric_example_data.yaml" .
